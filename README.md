@@ -1,5 +1,7 @@
 # Priyan Work Agent
 
+[**Download the Windows x64 pilot**](https://github.com/atnair007/priyan-work-agent/releases/download/v0.1.0-pilot/Priyan_Work_Agent_v0.1.0_Windows_x64.zip) · [Release notes and SHA-256](https://github.com/atnair007/priyan-work-agent/releases/tag/v0.1.0-pilot)
+
 A local-first Windows x64 workflow and voice agent **pilot**, built in Go.
 Start with `Demo.cmd` in a Windows package, or run `go run . -demo` from
 source. See [WORK-START.txt](WORK-START.txt) for the Malayalam quick start.
