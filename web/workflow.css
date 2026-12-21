@@ -1,0 +1,10 @@
+:root{font-family:"Noto Sans Malayalam","Nirmala UI",sans-serif;color:#eaf1ef;background:#111b1b;color-scheme:dark;line-height:1.65}
+*{box-sizing:border-box}body{margin:0}main{max-width:760px;margin:auto;padding:28px 18px 85px}header{padding:28px 22px 30px;margin-bottom:20px;background:linear-gradient(135deg,#203b38,#172624);border:1px solid #35524b;border-radius:22px}
+.badge{font:700 11px system-ui;letter-spacing:.18em;color:#8ce3c6}h1{margin:12px 0;font-size:clamp(26px,5vw,46px);line-height:1.23}h2{font-size:1.18rem;margin:0 0 9px;color:#d0e8e2}a{color:#c0ebbc}
+section{padding:19px 20px;margin:14px 0;background:#192629;border:1px solid #395052;border-radius:16px}p{margin:.5em 0 1em;color:#c4d8d3}label{display:block;margin-top:14px;margin-bottom:6px}input:not([type=checkbox]),textarea,select{width:100%;border:1px solid #53716d;border-radius:7px;padding:9px;background:#142122;color:#eaf1ef;font:inherit}textarea{resize:vertical}
+button{font:inherit;font-size:.88rem;border-radius:8px;border:1px solid #658680;background:#293e3e;color:#fff;padding:8px 11px;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}.accent{background:#a6ddc6;color:#142522;border-color:#b1e7d4;font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.check{display:flex;gap:8px;align-items:baseline;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#121f20;border:1px solid #45605b;padding:12px;border-radius:8px;color:#d9eee8}canvas{width:100%;max-height:390px;object-fit:contain;background:#0c1212;border-radius:8px}footer{font-size:.85rem;color:#b0c9c2}
+#message{position:fixed;bottom:0;left:0;right:0;margin:0;background:#101919eF;padding:10px 20px;color:#ffdb91;text-align:center;border-top:1px solid #425650}#message:empty{display:none}.queued{margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.screen-preview{max-width:100%;height:auto}

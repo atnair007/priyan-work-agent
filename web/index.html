@@ -1,0 +1,45 @@
+<!doctype html><html lang="ml"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="APP_NONCE"><meta name="mode" content="APP_MODE">
+<title>Priyan Voice Agent</title><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script></head>
+<body><div class="voice-work-link"><a href="/work">🗂️ Windows Work Agent · ജോലി കാണിച്ചുകൊടുക്കുക</a></div><main>
+<header><p class="eyebrow">PRIYAN · PRIVATE DESKTOP</p><h1>പ്രിയൻ വോയ്സ് ഏജന്റ്</h1>
+<p>മലയാളത്തിൽ ചോദിക്കൂ. മറുപടി, നീ തിരഞ്ഞെടുത്ത AI ശബ്ദത്തിൽ കേൾക്കാം.</p>
+<span id="mode" class="chip"></span></header>
+<div class="grid"><div>
+<section><h2>സംഭാഷണം</h2>
+<label for="question">നിന്റെ ചോദ്യം</label><textarea id="question" maxlength="4000" rows="4" placeholder="ഇവിടെ ടൈപ്പ് ചെയ്യൂ…"></textarea>
+<div class="buttons"><button id="record" type="button" class="secondary">🎙 റെക്കോർഡ്</button><button id="transcribe" type="button" class="secondary" disabled>OpenAI-ലേക്ക് അയച്ച് എഴുത്താക്കുക</button><button id="discard" type="button" class="quiet" disabled>റെക്കോർഡിങ് ഒഴിവാക്കുക</button></div>
+<p class="hint">മൈക്ക് വേണമെങ്കിൽ മാത്രം. ആദ്യം റെക്കോർഡ് നിർത്തുക; “എഴുത്താക്കുക” അമർത്തിയാൽ മാത്രമേ ഓഡിയോ അയയ്ക്കൂ. കിട്ടിയ എഴുത്ത് തിരുത്തിയിട്ട് ചോദിക്കാം.</p>
+<div class="buttons primary-row"><button id="ask" type="button">മറുപടി ചോദിക്കുക</button><button id="clear" type="button" class="quiet">ചാറ്റ് മായ്ക്കുക</button></div>
+<div id="status" role="status" class="status"></div>
+<article id="history" aria-live="polite"></article>
+<div class="buttons"><button id="speak" type="button" class="secondary" disabled>അവസാന മറുപടി വായിക്കുക</button><button id="stop" type="button" class="quiet" disabled>ശബ്ദം നിർത്തുക</button><audio id="player" controls hidden></audio></div>
+</section></div>
+<aside>
+<section><h2>കണക്ഷൻ</h2>
+<label for="okey">OpenAI API key</label><input id="okey" type="password" autocomplete="off" spellcheck="false" placeholder="ഈ കമ്പ്യൂട്ടറിൽ മാത്രം നൽകുക">
+<label for="ekey">ElevenLabs API key</label><input id="ekey" type="password" autocomplete="off" spellcheck="false" placeholder="ഈ കമ്പ്യൂട്ടറിൽ മാത്രം നൽകുക">
+<label for="model">OpenAI model</label><input id="model" value="gpt-6.3-astra" spellcheck="false">
+<label for="tts">ElevenLabs model</label><select id="tts"><option value="eleven_v4">Eleven v4 · Malayalam</option><option value="eleven_v4_turbo">Eleven v4 Turbo · Malayalam</option><option value="eleven_v3">Eleven v3 · Malayalam</option></select>
+<p class="hint">കീകൾ സേവ് ചെയ്യുന്നില്ല. ചോദ്യവും സമീപകാല സംഭാഷണവും OpenAI-ലേക്കും, വായിക്കാൻ ആവശ്യപ്പെട്ട മറുപടി ElevenLabs-ലേക്കും പോകും. API ഉപയോഗത്തിന് അവയുടെ അക്കൗണ്ടിൽ ചെലവ് വരാം.</p></section>
+<section><h2>ശബ്ദങ്ങൾ <span id="count" class="count">0 / 10</span></h2>
+<label for="voices">തിരഞ്ഞെടുത്ത ശബ്ദം</label><select id="voices"></select>
+<div class="buttons"><button id="new" class="quiet" type="button">പുതിയ സ്ലോട്ട്</button><button id="remove" class="quiet" type="button" disabled>സ്ലോട്ട് നീക്കുക</button></div>
+<div class="buttons"><button id="listVoices" type="button" class="quiet">ElevenLabs-ലെ എന്റെ ശബ്ദങ്ങൾ</button><select id="availableVoices" aria-label="ElevenLabs ശബ്ദങ്ങൾ" hidden></select></div>
+<label for="label">ശബ്ദത്തിന്റെ പേര്</label><input id="label" maxlength="50" autocomplete="off" placeholder="ഉദാ. പ്രിയൻ മലയാളം">
+<label for="voiceid">ElevenLabs Voice ID</label><input id="voiceid" maxlength="100" autocomplete="off" spellcheck="false" placeholder="നേരത്തേ തയ്യാറാക്കിയ ശബ്ദത്തിന്റെ ID">
+<div class="buttons"><button id="save" type="button" class="secondary">സ്ലോട്ട് സേവ് ചെയ്യുക</button></div>
+<p class="hint">പേരും Voice ID-യും മാത്രമാണ് ഈ പി.സിയിൽ സൂക്ഷിക്കുന്നത്. ഇവിടെ സ്ലോട്ട് നീക്കിയാൽ ElevenLabs അക്കൗണ്ടിലെ ശബ്ദം മായില്ല.</p>
+<details><summary>അനുമതിയുള്ള റെക്കോർഡിൽ നിന്ന് പുതിയ ശബ്ദം</summary>
+<p class="hint">പുതിയ പേര് മുകളിൽ എഴുതുക. “ക്ലോൺ ഉണ്ടാക്കുക” അമർത്തിയാൽ ഓഡിയോ ElevenLabs-ലേക്ക് പോകും. അവരുടെ പ്ലാൻ/ക്രെഡിറ്റ്/പരിശോധനാ നിബന്ധനകൾ ബാധകമാണ്. പഴയ ശബ്ദത്തിന് അപ്‌ലോഡ് വേണ്ട.</p>
+<label for="sample">ഓഡിയോ ഫയൽ · 15 MiB വരെ</label><input id="sample" type="file" accept=".wav,.mp3,.m4a,.webm,.mp4,.ogg,.flac">
+<label class="check"><input id="rights" type="checkbox">എന്റെ ശബ്ദമാണ്, അല്ലെങ്കിൽ ഈ ഉപയോഗത്തിന് ശബ്ദത്തിന്റെ ഉടമ വ്യക്തമായ അനുമതി നൽകിയിട്ടുണ്ട്.</label>
+<label class="check"><input id="upload" type="checkbox">ഈ ഫയൽ ElevenLabs-ലേക്ക് അയയ്ക്കാനും അതിന്റെ സാധ്യതയുള്ള ചെലവിനും സമ്മതിക്കുന്നു.</label>
+<button id="clone" type="button" class="secondary">ക്ലോൺ ഉണ്ടാക്കുക</button>
+</details>
+<div id="voiceStatus" role="status" class="status"></div>
+</section></aside></div>
+<footer>AI സൃഷ്ടിച്ച ശബ്ദം · യഥാർത്ഥ വ്യക്തിയല്ല · പ്രാദേശിക സംഭാഷണചരിത്രം ഈ ടാബ് അടച്ചാൽ മായും.</footer>
+</main></body></html>
