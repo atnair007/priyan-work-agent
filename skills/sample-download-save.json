@@ -1,0 +1,9 @@
+{
+  "format": "priyan-work-skill-v1",
+  "name": "Bundled sample download save",
+  "recipe": {
+    "operation": "save_demo_download",
+    "source": "bundled-demo-download",
+    "destination": "download-approved.txt"
+  }
+}

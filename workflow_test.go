@@ -54,7 +54,7 @@ func TestWorkLocalApprovalAndVersioning(t *testing.T) {
 	if r := workflowHTTP(a, "/work", nil, "", ""); r.Code != 200 || !bytes.Contains(r.Body.Bytes(), []byte(a.nonce)) {
 		t.Fatal("missing real workflow UI")
 	}
-	plan := call("/api/work/plan", workInput{Narration: "ഡമ്മി റിപ്പോർട്ട് report-monday.txt എന്ന പേരിൽ കോപ്പി ചെയ്യുക.", Send: true}, 200)
+	plan := call("/api/work/plan", workInput{Action: copyDemoReport, Narration: "ഡമ്മി റിപ്പോർട്ട് report-monday.txt എന്ന പേരിൽ കോപ്പി ചെയ്യുക.", Send: true}, 200)
 	if plan["mode"] != "local-template" {
 		t.Fatal("no-network demo invoked model")
 	}

@@ -1,30 +1,33 @@
 <!doctype html>
-<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="priyan-session" content="APP_NONCE"><meta name="priyan-mode" content="APP_MODE"><title>Priyan Work · Windows pilot</title><link rel="stylesheet" href="/workflow.css"><script src="/workflow.js" defer></script><script src="/screen-record.js" defer></script></head>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="priyan-session" content="APP_NONCE"><meta name="priyan-mode" content="APP_MODE"><title>Priyan Work · Windows pilot v0.1.1</title><link rel="stylesheet" href="/workflow.css"><script src="/workflow.js" defer></script><script src="/screen-record.js" defer></script></head>
 <body><main>
-<header><div class="badge">PRIYAN WORK / LOCAL PILOT</div><h1>കാണിച്ചുകൊടുക്കൂ.<br>ജോലി വീണ്ടും ചെയ്യാം.</h1><p>ഒരു സുരക്ഷിത ഡമ്മി റിപ്പോർട്ട് മാത്രം. ഇത് യഥാർത്ഥ ഓഫീസ് ഫയലുകളോ മറ്റു ആപ്പുകളോ തുറക്കില്ല.</p><a href="/">വോയ്സ് ഏജന്റിലേക്ക് ↗</a></header>
+<header><div class="badge">PRIYAN WORK / LOCAL PILOT 0.1.1</div><h1>കാണിച്ചുകൊടുക്കൂ.<br>ജോലി വീണ്ടും ചെയ്യാം.</h1><p>രണ്ട് സുരക്ഷിത ഡമ്മി ജോലികൾ. യഥാർത്ഥ ഓഫീസ് ഫയലുകളോ മറ്റു ആപ്പുകളോ ഇത് തുറക്കില്ല.</p><a href="/">വോയ്സ് ഏജന്റിലേക്ക് ↗</a></header>
 <section id="screenRecorder"></section>
 <section id="demo"><h2>01 • ഒരു ജോലി കാണിക്കുക</h2>
+<label for="actionChoice">ആദ്യം നീ തന്നെ ചെയ്യേണ്ട പ്രവൃത്തി തിരഞ്ഞെടുക്കൂ</label>
+<select id="actionChoice" required><option value="">ഒരു ഡമ്മി പ്രവൃത്തി തിരഞ്ഞെടുക്കുക</option><option value="copy_demo_report">ഡമ്മി റിപ്പോർട്ട് കോപ്പി ചെയ്യുക</option><option value="save_demo_download">ആപ്പിലുള്ള ഡമ്മി ഡൗൺലോഡ് മാതൃക സേവ് ചെയ്യുക</option></select>
+<p>AI ഫയലിന്റെ പേര് നിർദേശിക്കുക മാത്രമാണ് ചെയ്യുന്നത്. പ്രവൃത്തി തിരഞ്ഞെടുക്കാനോ ഓടിക്കാനോ AI-യ്ക്ക് കഴിയില്ല.</p>
 <p>മറ്റൊരു ജാലകത്തിൽ ഒരു ഡമ്മി ഉദാഹരണം തുറക്കാം. സ്ക്രീൻ പങ്കിട്ടാൽ ഒരു ഫ്രെയിം മാത്രം പിടിക്കും; പങ്കിടൽ ഉടനെ നിൽക്കും. ചിത്രം ആദ്യം ഇവിടെ മാത്രം കാണും.</p>
 <div class="row"><button id="example">ഡമ്മി റിപ്പോർട്ട് കാണുക</button><button id="capture">സ്ക്രീൻ ഫ്രെയിം എടുക്കുക</button><button id="clearFrame">ഫ്രെയിം നീക്കുക</button></div>
 <pre id="report" hidden></pre><canvas id="frame" hidden aria-label="തിരഞ്ഞെടുത്ത ഫ്രെയിം"></canvas><video id="feed" muted playsinline hidden></video>
 <label for="narration">പറഞ്ഞുകൊടുത്ത ഘട്ടങ്ങൾ</label><textarea id="narration" rows="4" maxlength="3000">sample-report.txt എന്ന ഡമ്മി റിപ്പോർട്ട് report-reviewed.txt എന്ന പേരിൽ കോപ്പി ചെയ്യുക. ഒറിജിനൽ മാറ്റേണ്ട.</textarea>
 <div class="row"><button id="recordWork">മൈക്ക് തുടങ്ങുക</button><button id="stopWork" disabled>റെക്കോർഡിങ് നിർത്തുക</button><button id="transcribeWork" disabled>OpenAI വഴി എഴുത്താക്കുക</button><button id="discardWorkAudio" disabled>ഓഡിയോ ഒഴിവാക്കുക</button></div>
 <details><summary>AI ഉപയോഗിക്കണമെങ്കിൽ മാത്രം</summary>
-<label for="workflowProvider">രൂപരേഖ തയ്യാറാക്കുന്ന മോഡൽ സേവനം</label><select id="workflowProvider"><option value="openai">OpenAI · എഴുത്ത് + തിരഞ്ഞെടുത്ത ഫ്രെയിം</option><option value="gemini">Gemini · എഴുത്ത് മാത്രം</option><option value="ollama">ഈ പി.സി · Ollama · എഴുത്ത് മാത്രം</option></select>
+<label for="workflowProvider">രൂപരേഖ തയ്യാറാക്കുന്ന മോഡൽ സേവനം</label><select id="workflowProvider"><option value="ollama">ഈ പി.സി · Ollama · എഴുത്ത് മാത്രം</option><option value="openai">OpenAI · എഴുത്ത് + തിരഞ്ഞെടുത്ത ഫ്രെയിം</option><option value="gemini">Gemini · എഴുത്ത് മാത്രം</option></select>
 <label for="workflowKey">OpenAI API കീ (ഈ സെഷനിൽ മാത്രം)</label><input id="workflowKey" type="password" autocomplete="off">
 <label for="geminiKey">Gemini API കീ (OpenAI-ലേക്ക് അയയ്ക്കില്ല)</label><input id="geminiKey" type="password" autocomplete="off">
 <label for="workflowModel">OpenAI മോഡൽ</label><input id="workflowModel" value="gpt-5-mini" maxlength="100">
 <label for="geminiModel">Gemini മോഡൽ ID (നിന്റെ API-യിൽ ലഭ്യമായത്)</label><input id="geminiModel" maxlength="96" placeholder="gemini-…">
-<label for="ollamaModel">Ollama-യിൽ ഇൻസ്റ്റാൾ ചെയ്ത ലോക്കൽ മോഡൽ ID</label><input id="ollamaModel" maxlength="100" placeholder="ollama list-ൽ കാണുന്ന പേര്">
+<label for="ollamaModel">Ollama-യിൽ ഇൻസ്റ്റാൾ ചെയ്ത ലോക്കൽ മോഡൽ ID</label><input id="ollamaModel" maxlength="100" value="qwen3:1.7b" placeholder="ollama list-ൽ കാണുന്ന പേര്"><p>കുറഞ്ഞ RAM-നുള്ള CPU ക്രമീകരണം: ചെറിയ qwen3:1.7b മോഡൽ, 2,048 context, 2 threads. ഓരോ മറുപടിക്കും ശേഷം മോഡൽ RAM-ൽ നിന്ന് ഇറക്കും. ഇത് RAM-ന്റെ ഉറപ്പുള്ള പരിധിയല്ല.</p>
 <label class="check"><input type="checkbox" id="synthetic">ഇത് ഡമ്മി ഉദാഹരണം മാത്രമാണ്. സ്വകാര്യ വിവരങ്ങളൊന്നുമില്ല.</label>
 <p>AI അമർത്തിയാൽ തിരഞ്ഞെടുത്ത സേവനത്തിന് ഡമ്മി എഴുത്ത് നൽകും. ഫ്രെയിം OpenAI തിരഞ്ഞെടുത്താൽ മാത്രം. Ollama ഈ പി.സിയിൽ വേറെ ഇൻസ്റ്റാൾ ചെയ്യേണ്ടതാണ്; സ്വയം മോഡൽ ഡൗൺലോഡ് ചെയ്യില്ല. മൈക്ക് ഓഡിയോ എഴുത്താക്കാൻ വേറെ ബട്ടൺ ഉപയോഗിക്കണം.</p></details>
 <div class="row"><button class="accent" id="planLocal">ലോക്കൽ രൂപരേഖ</button><button id="planAI">AI വഴി രൂപരേഖ</button></div>
 </section>
-<section><h2>02 • പരിശോധിച്ച് സമ്മതിക്കുക</h2><p><b>പ്രവൃത്തി:</b> sample-report.txt കോപ്പി ചെയ്യുക. ഫോൾഡർ ആപ്പ് തന്നെ സുരക്ഷിതമായി തീർക്കും.</p>
-<label for="skillName">സ്കില്ലിന് പേര്</label><input id="skillName" value="ഡമ്മി റിപ്പോർട്ട് കോപ്പി" maxlength="60"><label for="skillVersions">മുമ്പ് സേവ് ചെയ്ത സ്കില്ലും പതിപ്പും</label><select id="skillVersions"><option value="">തിരഞ്ഞെടുക്കുക</option></select><label for="skillImport">GitHub-ൽ നിന്ന് എടുത്ത ഡമ്മി സ്കിൽ JSON (ഓപ്ഷണൽ)</label><input id="skillImport" type="file" accept=".json,application/json"><label for="destination">പുതിയ പേര് (ഉദാ. report-monday.txt)</label><input id="destination" value="report-reviewed.txt" spellcheck="false" maxlength="55">
+<section><h2>02 • പരിശോധിച്ച് സമ്മതിക്കുക</h2><p id="operatorAction">ആദ്യം മുകളിൽ നിന്ന് ഒരു ഡമ്മി പ്രവൃത്തി തിരഞ്ഞെടുക്കുക.</p>
+<label for="skillName">സ്കില്ലിന് പേര്</label><input id="skillName" value="ഡമ്മി റിപ്പോർട്ട് കോപ്പി" maxlength="60"><label for="skillVersions">മുമ്പ് സേവ് ചെയ്ത സ്കില്ലും പതിപ്പും</label><select id="skillVersions"><option value="">തിരഞ്ഞെടുക്കുക</option></select><label for="skillImport">GitHub-ൽ നിന്ന് എടുത്ത ഡമ്മി സ്കിൽ JSON (ഓപ്ഷണൽ)</label><input id="skillImport" type="file" accept=".json,application/json"><label for="destination">പുതിയ പേര് (report-….txt അല്ലെങ്കിൽ download-….txt)</label><input id="destination" value="report-reviewed.txt" spellcheck="false" maxlength="55">
 <div class="row"><button id="saveWork">രീതി സേവ് ചെയ്യുക</button><button id="review">എന്ത് ചെയ്യും എന്ന് കാണുക</button><button id="rejectWork" disabled>ക്യൂ ജോലി നിരസിക്കുക</button></div>
 <ol id="steps"></ol><p id="selectedRequest"></p>
-<button class="accent" id="run" disabled>സമ്മതിക്കുന്നു · ഡമ്മി കോപ്പി ഉണ്ടാക്കുക</button><pre id="result" hidden></pre>
+<button class="accent" id="run" disabled>സമ്മതിക്കുന്നു · തിരഞ്ഞെടുത്ത ഡമ്മി ജോലി ചെയ്യുക</button><pre id="result" hidden></pre>
 </section>
 <section><h2>03 • ചാറ്റ്ബോട്ട് API പരീക്ഷണം</h2>
 <p>ഇപ്പോൾ ഈ പി.സിയിൽ മാത്രം: ടോക്കൺ ഉള്ള ആപ്പിന് ഒരു ഡമ്മി ജോലി ക്യൂവിലിടാം, സ്ഥിതി നോക്കാം. അതിന് ഫയലുകൾ കാണാനോ ജോലി ഓടിക്കാനോ കഴിയില്ല.</p>

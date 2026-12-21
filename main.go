@@ -87,7 +87,7 @@ func main() {
 	}
 	a := &app{host: l.Addr().String(), nonce: hex.EncodeToString(secret), profilePath: filepath.Join(cfg, folder, "voices.json"), mock: *mock, outbound: &http.Client{Timeout: 95 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
 	url := "http://" + a.host + "/work"
-	fmt.Println("Priyan Work Agent · " + url)
+	fmt.Println("Priyan Work Agent v0.1.1 · " + url)
 	if *mock {
 		fmt.Println("Offline demo: no API traffic or charges.")
 	}

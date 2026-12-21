@@ -1,4 +1,4 @@
-PRIYAN WORK AGENT · Windows x64 · Local Pilot
+PRIYAN WORK AGENT · Windows x64 · v0.1.1 Local Pilot
 ============================================
 
 ആദ്യം പരീക്ഷിക്കാൻ
@@ -7,12 +7,14 @@ PRIYAN WORK AGENT · Windows x64 · Local Pilot
   3. ഡമ്മി റിപ്പോർട്ട് കാണുക. ആവശ്യമെങ്കിൽ ഒരു ഡമ്മി വിൻഡോ മാത്രം
      റെക്കോർഡ് ചെയ്യുക അല്ലെങ്കിൽ ഫ്രെയിം എടുക്കുക. ലോഗിൻ, പാസ്‌വേഡ്,
      ഉപഭോക്തൃവിവരം, ഔദ്യോഗിക സ്ക്രീൻ എന്നിവ റെക്കോർഡ് ചെയ്യരുത്.
-  4. ഉദാഹരണ വാചകം ഉപയോഗിച്ച് “ലോക്കൽ രൂപരേഖ” അമർത്തുക.
+  4. പ്രവൃത്തി നീ തന്നെ തിരഞ്ഞെടുക്കുക: ഡമ്മി റിപ്പോർട്ട് കോപ്പി ചെയ്യുക, അല്ലെങ്കിൽ
+     ആപ്പിലുള്ള ഡമ്മി ഡൗൺലോഡ് മാതൃക സേവ് ചെയ്യുക. തുടർന്ന് “ലോക്കൽ രൂപരേഖ”
+     അമർത്തുക. AI ഉണ്ടെങ്കിൽ അത് ഫയലിന്റെ പേര് മാത്രം നിർദേശിക്കും.
      സ്കില്ലിന് പേര് കൊടുത്ത് സേവ് ചെയ്യുക. അതേ സ്കില്ലിൽ മാറ്റം വരുത്തുമ്പോൾ
      പുതിയ പതിപ്പ് സേവ് ചെയ്യുന്നതിന് മുമ്പ് മാറ്റം കാണാം. കഴിഞ്ഞ പതിപ്പുകൾ
      പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കാം.
   5. “എന്ത് ചെയ്യും എന്ന് കാണുക” → പരിശോധിക്കുക → “സമ്മതിക്കുന്നു” അമർത്തുക.
-     ആപ്പ് പുതുതായി സൃഷ്ടിച്ച ഡമ്മി ഫോൾഡറിൽ മാത്രം ഒരു റിപ്പോർട്ട് കോപ്പി ഉണ്ടാകും.
+     ആപ്പ് പുതുതായി സൃഷ്ടിച്ച ഡമ്മി ഫോൾഡറിൽ മാത്രം മാതൃകാ ഫയൽ ഉണ്ടാകും.
      യഥാർത്ഥ ഓഫീസ് ഫയൽ വായിക്കുകയോ മാറ്റുകയോ ഇല്ല.
   6. Voice പേജിൽ പത്ത് വോയ്സ് സ്ലോട്ടുകൾ, ElevenLabs ലിസ്റ്റ് / Voice ID,
      ഓപ്ഷണൽ ക്ലോൺ അപ്‌ലോഡ്, മൈക്ക്, മലയാളം ചാറ്റ് എന്നിവ പരീക്ഷിക്കാം.
@@ -23,8 +25,9 @@ Pilot boundary
   The optional 30-second screen clip is previewed only in your browser;
   the AI planner can use the separately selected previewed JPEG in OpenAI
   mode. It does not replay UI clicks or watch your screen continuously.
-  The independently approved flow can copy/rename only the app-generated
-  sample-report.txt. It is not production RPA. No command runner, credentials
+  The two independently approved actions copy only the generated sample report,
+  or save a bundled synthetic sample. The latter never accesses Downloads or
+  uses a network URL. This is not production RPA. No command runner, credentials
   retrieval, Windows security changes, emails, third-party site logins, or
   external uploads are triggered by demonstrating or saving a skill.
   Existing rules/config/files are not auto-discovered. Treat skills the way
@@ -36,6 +39,10 @@ Optional connections (run PriyanWork.exe, not Demo.cmd)
   Gemini: https://ai.google.dev/gemini-api/docs/api-key
   ElevenLabs cloning: https://elevenlabs.io/docs/api-reference/voices/ivc/create
   Ollama local runner: https://docs.ollama.com/api/chat
+  v0.1.1: select Ollama and the installed qwen3:1.7b for the CPU low-RAM preset.
+  It uses 2,048 context, 2 threads, batch 128 and immediate unload. It does not
+  download the model for you. This is not a guaranteed RAM cap or an
+  8 GiB Windows test result; see README.md for the prior synthetic benchmark.
   Consumer ChatGPT/Gemini sign-in does not supply this app with API access.
   ElevenLabs creation depends on account plan and speaker verification.
   Choose only voices you own or have the person's explicit permission to use.

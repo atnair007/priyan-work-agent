@@ -1,0 +1,8 @@
+[
+  {"language":"English","narration":"Copy the bundled sample report as report-english.txt.","destination":"report-english.txt"},
+  {"language":"Malayalam","narration":"ഡമ്മി റിപ്പോർട്ട് report-malayalam.txt എന്ന പേരിൽ കോപ്പി ചെയ്യുക.","destination":"report-malayalam.txt"},
+  {"language":"Hindi","narration":"नमूना रिपोर्ट report-hindi.txt नाम से कॉपी करें।","destination":"report-hindi.txt"},
+  {"language":"Tamil","narration":"மாதிரி அறிக்கையை report-tamil.txt என்ற பெயரில் நகலெடுக்கவும்.","destination":"report-tamil.txt"},
+  {"language":"Telugu","narration":"నమూనా నివేదికను report-telugu.txt పేరుతో కాపీ చేయండి.","destination":"report-telugu.txt"},
+  {"language":"Kannada","narration":"ಮಾದರಿ ವರದಿಯನ್ನು report-kannada.txt ಹೆಸರಿನಲ್ಲಿ ನಕಲಿಸಿ.","destination":"report-kannada.txt"}
+]
