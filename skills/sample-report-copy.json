@@ -1,9 +1,0 @@
-{
-  "format": "priyan-work-skill-v1",
-  "name": "Sample report copy",
-  "recipe": {
-    "operation": "copy_demo_report",
-    "source": "sample-report.txt",
-    "destination": "report-reviewed.txt"
-  }
-}
