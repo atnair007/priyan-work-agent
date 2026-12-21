@@ -1,3 +1,6 @@
-# Windows pilot download
+# Windows pilot downloads
 
-[Download the Windows x64 ZIP](https://raw.githubusercontent.com/atnair007/priyan-work-agent/windows-download/Priyan_Work_Agent_v0.1.0_Windows_x64.zip). Extract it and run `Demo.cmd` for a no-key synthetic workflow test. The preview is unsigned; respect internal approval and Windows warnings. [Source and documentation](https://github.com/atnair007/priyan-work-agent/tree/main).
+- [v0.1.1 Windows x64 ZIP](https://raw.githubusercontent.com/atnair007/priyan-work-agent/windows-download/Priyan_Work_Agent_v0.1.1_Windows_x64.zip)
+- [v0.1.0 release](https://github.com/atnair007/priyan-work-agent/releases/tag/v0.1.0-pilot)
+
+Extract and open Demo.cmd for dummy data only. Preview binaries are unsigned; respect workplace IT restrictions.
